@@ -1,26 +1,69 @@
 [tools]
 python = "3.13.11"
+actionlint = "1.7.12"
+shellcheck = "0.11.0"
+gh = "2.83.0"
+"github:nicodes/akros" = "0.0.15"
+gitleaks = "8.30.1"
 node = "24.18.1"
 bun = "1.4.1"
-actionlint = "1.7.12"
+
 [env]
-TOOLS_ROOT = "{{ get_env(name='TOOLS_ROOT', default=config_root ~ '/.ci-tools') }}"
 PYTHONDONTWRITEBYTECODE = "1"
 npm_config_cache = "{{ config_root }}/.artifacts/npm-cache"
+
+[settings]
+task.run_auto_install = false
+
+[tasks.help]
+description = "List implemented commands"
+run = "printf '%s\\n' 'mise run setup' 'mise run build' 'mise run test' 'mise run check' 'mise run clean'"
+
+[tasks.setup]
+description = "Install the locked toolchain"
+run = ["mise install --locked", "mise exec -- akros --fetch"]
+
+[tasks.build]
+description = "Build the npm tarball"
+run = "python3 -B scripts/package.py"
+
+[tasks.test]
+description = "Run the declared checks"
+depends = ["test:lint", "test:unit", "test:security", "test:integration"]
+
+[tasks."test:lint"]
+description = "Check source and workflow configuration"
+run = ["akros check", "actionlint", "node --check src/index.js", "node --check tests/index.test.js"]
+
+[tasks."test:unit"]
+description = "Run the JavaScript behavior suite"
+run = "bun test tests"
+
+[tasks."test:security"]
+description = "Scan the checkout"
+run = "gitleaks dir --redact --no-banner --max-target-megabytes=4 ."
+
+[tasks."test:integration"]
+description = "Verify exports from the actual packed module"
+run = "python3 -B scripts/verify-package.py"
+
 [tasks.install]
 run = "node --version && bun --version"
-[tasks.lint]
-run = ["node --check src/index.js", "node --check tests/index.test.js", "actionlint"]
-[tasks.unit]
-run = "bun test tests"
-[tasks.test]
-run = "bun test tests"
-[tasks.build]
-run = "python3 scripts/package.py"
+
 [tasks.artifact-check]
-run = "python3 scripts/verify-package.py"
+run = "mise run test:integration"
 depends = ["build"]
-[tasks.clean]
-run = "python3 \"$TOOLS_ROOT/helpers/clean.py\" --path dist"
+
+[tasks.lint]
+run = "mise run test:lint"
+
+[tasks.unit]
+run = "mise run test:unit"
+
 [tasks.check]
-run = [{task = "install"}, {task = "lint"}, {task = "test"}, {task = "artifact-check"}]
+description = "Run setup, build, and the complete checks"
+run = ["mise run setup", "mise run build", "mise run test"]
+
+[tasks.clean]
+description = "Remove declared generated files"
+run = "akros clean dist"
