@@ -1,4 +1,4 @@
-<!-- Generated from private documentation source. Do not edit directly. Source SHA256: aec1a30f29c4e7f9afe937c5916a61d40fa8ac8c06e3b7a876a34a708f5ebf4c -->
+<!-- Generated from private documentation source. Do not edit directly. Source SHA256: 9ad5aed77b0563bad86873be3866fbe0b8f0b7c90287d15d12611cfcad2dce28 -->
 
 # gd-playwright JavaScript helpers
 
@@ -27,7 +27,7 @@ The diagnostic game export exposes `window.godotElements`, viewport metadata and
 
 ## Development
 
-Run `mise run check` for syntax validation, Bun behavior tests, package creation and actual packed-module export verification. `mise run build` writes the npm tarball under `dist/`; `mise run clean` removes generated package output.
+Run `mise run setup` to install the locked contributor tools. `mise run build` writes the npm tarball under `dist/`. `mise run test` checks JavaScript syntax, runs the Bun behavior suite, and verifies the module exports from the actual packed tarball. `mise run check` runs setup, build, and the complete test suite. `mise run clean` removes the generated package output.
 
 ## License and provenance
 

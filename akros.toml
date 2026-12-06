@@ -1,0 +1,12 @@
+version = 1
+stack = "github-actions"
+
+[merge]
+mode = "review"
+validate_stale = false
+required_checks = ["Build and test"]
+
+[[check.allow]]
+rule = "C-STRUCT"
+path = ".github/workflows/release.yml"
+reason = "Consumers install a reviewed source commit of the npm package."
