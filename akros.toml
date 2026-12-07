@@ -3,6 +3,7 @@ stack = "github-actions"
 
 [merge]
 mode = "review"
+akros = "auto"
 validate_stale = false
 required_checks = ["Build and test"]
 
