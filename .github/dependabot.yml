@@ -15,7 +15,6 @@ updates:
       - nicodes/akros*
       patterns:
       - nicodes/cicd/*
-      - nicodes/komizo-actions/*
       - aviorstudio/gdam-actions/*
       update-types:
       - minor
@@ -23,7 +22,6 @@ updates:
     routine-updates:
       exclude-patterns:
       - nicodes/cicd/*
-      - nicodes/komizo-actions/*
       - aviorstudio/gdam-actions/*
       - "*clerk*"
       - "*pocketbase*"
@@ -53,7 +51,6 @@ updates:
       applies-to: security-updates
       exclude-patterns:
       - nicodes/cicd/*
-      - nicodes/komizo-actions/*
       - aviorstudio/gdam-actions/*
       - "*clerk*"
       - "*pocketbase*"

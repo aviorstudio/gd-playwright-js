@@ -13,7 +13,7 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: nicodes/akros/actions/app@fe55968409b299d8dde9fe6205d3fedfffa1047a  # v0.0.29
+    - uses: nicodes/akros/actions/app@604ef14b553dc0c53cc5bf756f01224522d4a5c9  # v0.5.1
       with:
         task: ${{ inputs.task }}
         cache: ${{ inputs.cache }}
