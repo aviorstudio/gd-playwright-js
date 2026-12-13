@@ -11,3 +11,8 @@ required_checks = ["Build and test"]
 rule = "C-STRUCT"
 path = ".github/workflows/release.yml"
 reason = "Consumers install a reviewed source commit of the npm package."
+
+[project]
+name = "Godot Addons"
+kind = "package"
+component = "gd-playwright-js"
