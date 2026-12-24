@@ -4,6 +4,9 @@ version = 2
 name = "github-actions"
 path = "."
 
+[workflows]
+ci = "javascript-package"
+
 [merge]
 mode = "review"
 akros = "auto"
