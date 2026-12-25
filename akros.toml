@@ -6,6 +6,7 @@ path = "."
 
 [workflows]
 ci = "javascript-package"
+merge = "ci"
 
 [merge]
 mode = "review"
